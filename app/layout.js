@@ -1,8 +1,8 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'Ziary — Creative Portfolio',
-  description: 'Portfolio pribadi Ziary — Karya, Musik, dan Seni',
+  title: 'Ziary',
+  description: 'Anything About Zennrch',
 };
 
 export default function RootLayout({ children }) {
