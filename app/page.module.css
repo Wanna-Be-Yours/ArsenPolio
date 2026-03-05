@@ -85,3 +85,52 @@
   opacity: 0.85;
   transform: translateY(-2px);
 }
+
+/* Section page (Diary / Music) */
+.sectionPage {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 80px);
+}
+
+.sectionTopBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px 10px;
+  border-bottom: 1px solid rgba(245,213,224,0.06);
+  background: rgba(21,2,36,0.6);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.sectionBack {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: rgba(245, 213, 224, 0.65);
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 7px 12px 7px 8px;
+  border-radius: 12px;
+  transition: color .2s, background .2s, transform .2s;
+}
+.sectionBack:hover {
+  color: #F5D5E0;
+  background: rgba(245,213,224,0.08);
+  transform: translateX(-2px);
+}
+
+.sectionLabel {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(245,213,224,0.45);
+  letter-spacing: 0.3px;
+}

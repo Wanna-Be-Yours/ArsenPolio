@@ -31,8 +31,9 @@ export default function App() {
         {activePage === 'portfolio' && !activeSection && (
           <div className={styles.portfolioPage}>
             <Hero
+              imageSrc="./profile.png"
               title="Ziary"
-              subtitle="Creative Portfolio · Music · Art"
+              // subtitle="Creative Portfolio · Writer"
               onClick={() => setShowAbout(true)}
             />
             <PortfolioMenu onSelectCard={handleSelectCard} />
@@ -44,11 +45,12 @@ export default function App() {
           <div className={styles.sectionPage}>
             <div className={styles.sectionTopBar}>
               <button className={styles.sectionBack} onClick={() => setActiveSection(null)}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M19 12H5M11 6l-6 6 6 6"/>
                 </svg>
+                Portofolio
               </button>
-              <span className={styles.sectionLabel}>Ziary — Diary</span>
+              <span className={styles.sectionLabel}>Diary</span>
             </div>
             <DiaryPage />
           </div>
@@ -59,9 +61,10 @@ export default function App() {
           <div className={styles.sectionPage}>
             <div className={styles.sectionTopBar}>
               <button className={styles.sectionBack} onClick={() => setActiveSection(null)}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M19 12H5M11 6l-6 6 6 6"/>
                 </svg>
+                Portofolio
               </button>
               <span className={styles.sectionLabel}>Music</span>
             </div>
@@ -97,8 +100,8 @@ export default function App() {
                 Hubungi lewat email atau sosial media.
               </p>
               <div className={styles.contactLinks}>
-                <a href="mailto:hello@ziary.id" className={styles.contactBtn}>
-                  hello@ziary.id
+                <a href="mailto:hazenn4u@gmail.com" className={styles.contactBtn}>
+                  hazenn4u@gmail.com
                 </a>
               </div>
             </div>

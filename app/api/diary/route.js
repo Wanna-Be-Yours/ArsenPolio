@@ -1,7 +1,7 @@
 import { supabase } from '../../../lib/supabase';
 import { NextResponse } from 'next/server';
 
-const ADMIN_PASSWORD = process.env.DIARY_PASSWORD || 'ziary2024';
+const ADMIN_PASSWORD = process.env.DIARY_PASSWORD || 'Aruth';
 
 function checkAuth(req) {
   const auth = req.headers.get('x-diary-password');
