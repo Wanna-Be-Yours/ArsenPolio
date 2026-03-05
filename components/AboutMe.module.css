@@ -1,0 +1,374 @@
+/* ── Backdrop ────────────────────────────────────────── */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(21, 2, 36, 0.6);
+  backdrop-filter: blur(6px);
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Bottom Sheet ────────────────────────────────────── */
+.sheet {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-height: 92vh;
+  background: linear-gradient(180deg, #2a0840 0%, #1a0530 100%);
+  border-radius: 28px 28px 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideUp 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 -8px 60px rgba(33, 6, 53, 0.8);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0.5; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* Drag handle */
+.handle {
+  flex-shrink: 0;
+  width: 40px;
+  height: 4px;
+  background: rgba(245, 213, 224, 0.2);
+  border-radius: 2px;
+  margin: 14px auto 0;
+}
+
+/* Back button */
+.backBtn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: rgba(245, 213, 224, 0.55);
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 12px 20px 6px;
+  width: fit-content;
+  border-radius: 10px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.backBtn:hover {
+  color: #F5D5E0;
+  transform: translateX(-3px);
+}
+
+/* ── Scroll area ─────────────────────────────────────── */
+.scrollArea {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 20px 0;
+  overscroll-behavior: contain;
+}
+
+.scrollArea::-webkit-scrollbar { width: 3px; }
+.scrollArea::-webkit-scrollbar-track { background: transparent; }
+.scrollArea::-webkit-scrollbar-thumb { background: rgba(102,103,171,.4); border-radius: 2px; }
+
+/* ── Profile Header ──────────────────────────────────── */
+.profileHeader {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 0 20px;
+}
+
+.avatarRing {
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, #6667AB, #7B337E, #F5D5E0);
+  animation: rotateRing 6s linear infinite;
+}
+
+@keyframes rotateRing {
+  from { filter: hue-rotate(0deg); }
+  to   { filter: hue-rotate(360deg); }
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #420D48, #210635);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #1a0530;
+}
+
+.avatarEmoji {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.profileInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #F5D5E0;
+  letter-spacing: -1px;
+  line-height: 1;
+  margin: 0;
+}
+
+.tagline {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(245, 213, 224, 0.55);
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+
+.locationRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: rgba(245, 213, 224, 0.4);
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+/* ── Divider ─────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: rgba(245, 213, 224, 0.08);
+  margin: 0 -20px;
+}
+
+/* ── Section ─────────────────────────────────────────── */
+.section {
+  padding: 20px 0 4px;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(245, 213, 224, 0.4);
+  margin: 0 0 14px;
+}
+
+.sectionDot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6667AB, #7B337E);
+  flex-shrink: 0;
+}
+
+/* ── Bio ─────────────────────────────────────────────── */
+.bio {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: rgba(245, 213, 224, 0.7);
+  line-height: 1.75;
+  margin: 0 0 10px;
+}
+
+/* ── Skills ──────────────────────────────────────────── */
+.skillList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.skillItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.skillMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.skillLabel {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(245, 213, 224, 0.8);
+}
+
+.skillPct {
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(245, 213, 224, 0.4);
+}
+
+.skillTrack {
+  width: 100%;
+  height: 5px;
+  background: rgba(245, 213, 224, 0.08);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.skillBar {
+  height: 100%;
+  width: 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #6667AB, #7B337E);
+  box-shadow: 0 0 8px rgba(102, 103, 171, 0.5);
+  animation: fillBar 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: 0.2s;
+}
+
+@keyframes fillBar {
+  from { width: 0; }
+  to   { width: var(--target-width); }
+}
+
+/* ── Stats ───────────────────────────────────────────── */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.statCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: rgba(245, 213, 224, 0.05);
+  border: 1px solid rgba(245, 213, 224, 0.08);
+  border-radius: 16px;
+  padding: 16px 8px;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.statCard:hover {
+  background: rgba(245, 213, 224, 0.09);
+  transform: translateY(-2px);
+}
+
+.statNum {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #F5D5E0;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.statLabel {
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(245, 213, 224, 0.4);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ── Socials ─────────────────────────────────────────── */
+.socialList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.socialItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  background: rgba(245, 213, 224, 0.04);
+  border: 1px solid rgba(245, 213, 224, 0.08);
+  border-radius: 16px;
+  text-decoration: none;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.socialItem:hover {
+  background: rgba(102, 103, 171, 0.15);
+  border-color: rgba(102, 103, 171, 0.35);
+  transform: translateX(4px);
+}
+
+.socialIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, rgba(102,103,171,0.25), rgba(123,51,126,0.25));
+  color: #F5D5E0;
+  flex-shrink: 0;
+}
+
+.socialText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+}
+
+.socialName {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(245, 213, 224, 0.85);
+}
+
+.socialHandle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(245, 213, 224, 0.4);
+}
+
+.socialArrow {
+  color: rgba(245, 213, 224, 0.3);
+  flex-shrink: 0;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.socialItem:hover .socialArrow {
+  color: rgba(245, 213, 224, 0.7);
+  transform: translateX(3px);
+}
+
+/* ── Mobile tweaks ───────────────────────────────────── */
+@media (max-width: 400px) {
+  .name { font-size: 1.6rem; }
+  .avatarRing { width: 64px; height: 64px; }
+  .avatarEmoji { font-size: 26px; }
+  .statNum { font-size: 1.3rem; }
+}

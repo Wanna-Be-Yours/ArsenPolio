@@ -1,0 +1,189 @@
+.card {
+  position: relative;
+  background: linear-gradient(160deg, rgba(42,8,64,0.9) 0%, rgba(26,5,48,0.95) 100%);
+  border: 1px solid rgba(245,213,224,0.08);
+  border-radius: 20px;
+  padding: 16px 16px 12px;
+  cursor: pointer;
+  overflow: hidden;
+  animation: cardIn 0.4s cubic-bezier(0.34,1.2,0.64,1) both;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(33,6,53,0.55);
+  border-color: rgba(102,103,171,0.3);
+}
+
+/* Pinned style */
+.pinned {
+  border-color: rgba(102,103,171,0.35);
+  background: linear-gradient(160deg, rgba(60,12,88,0.95) 0%, rgba(40,8,64,0.98) 100%);
+}
+.pinned::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(102,103,171,0.08), transparent 60%);
+  pointer-events: none;
+}
+
+/* Page number */
+.pageNumber {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1;
+}
+.pageLabel {
+  font-family: 'Poppins', sans-serif;
+  font-size: 8px;
+  font-weight: 400;
+  color: rgba(245,213,224,0.2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.pageNum {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: rgba(245,213,224,0.08);
+  letter-spacing: -1px;
+}
+
+/* Pin badge */
+.pinBadge {
+  position: absolute;
+  top: -2px;
+  left: 16px;
+  font-size: 14px;
+  transform: rotate(-20deg);
+}
+
+/* Body */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 32px; /* avoid overlap with page number */
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mood {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.date {
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  color: rgba(245,213,224,0.3);
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #F5D5E0;
+  margin: 0;
+  line-height: 1.3;
+  letter-spacing: -0.3px;
+  /* Max 2 lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Tags */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+.tag {
+  font-family: 'Poppins', sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  color: rgba(245,213,224,0.5);
+  background: rgba(102,103,171,0.15);
+  border: 1px solid rgba(102,103,171,0.2);
+  border-radius: 20px;
+  padding: 2px 7px;
+}
+.tagMore {
+  font-family: 'Poppins', sans-serif;
+  font-size: 9px;
+  color: rgba(245,213,224,0.3);
+  padding: 2px 4px;
+}
+
+/* Thumb */
+.thumb {
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+.thumbImg {
+  width: 100%;
+  height: 80px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Read hint */
+.readHint {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(245,213,224,0.3);
+  margin-top: 6px;
+  transition: color 0.2s;
+}
+.card:hover .readHint { color: rgba(245,213,224,0.65); }
+
+/* Admin actions */
+.adminActions {
+  display: flex;
+  gap: 4px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(245,213,224,0.06);
+}
+.actionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px; height: 30px;
+  background: rgba(245,213,224,0.05);
+  border: 1px solid rgba(245,213,224,0.08);
+  border-radius: 8px;
+  color: rgba(245,213,224,0.45);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.actionBtn:hover { background: rgba(245,213,224,0.1); color: #F5D5E0; }
+.deleteBtn:hover { background: rgba(200,60,80,0.2) !important; color: #F5A0A0 !important; border-color: rgba(200,60,80,0.3) !important; }
