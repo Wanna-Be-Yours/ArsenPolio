@@ -38,12 +38,12 @@ export default function PortfolioMenu({ onSelectCard }) {
             <div className={styles.iconWrap}>
               <ZiaryIcon />
             </div>
-            <div className={styles.cardTag}>Portfolio</div>
+            <div className={styles.cardTag}>Story</div>
           </div>
 
           <div className={styles.cardBottom}>
             <h2 className={styles.cardTitle}>Ziary</h2>
-            <p className={styles.cardDesc}>Karya · Proyek · Visual</p>
+            <p className={styles.cardDesc}>Karya · Sastra · Notes</p>
             <div className={styles.cardArrow}>
               <span>Lihat lebih</span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -70,7 +70,7 @@ export default function PortfolioMenu({ onSelectCard }) {
 
           <div className={styles.cardBottom}>
             <h2 className={styles.cardTitle}>Music</h2>
-            <p className={styles.cardDesc}>Lagu · Playlist · Karya</p>
+            <p className={styles.cardDesc}>Lagu · Playlist</p>
             <div className={styles.cardArrow}>
               <span>Dengarkan</span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">

@@ -7,7 +7,7 @@ import DiaryDetail from './DiaryDetail';
 import DiaryForm   from './DiaryForm';
 import styles      from './DiaryPage.module.css';
 
-const ALL_TAGS = ['cerita','musik','mimpi','refleksi','perjalanan','inspirasi','curhat','ide'];
+const ALL_TAGS = ['cerita','musik','mimpi','refleksi','perjalanan','inspirasi','curhat','ide', "her"];
 
 export default function DiaryPage() {
   const [entries,    setEntries]    = useState([]);
@@ -92,7 +92,7 @@ export default function DiaryPage() {
         <div className={styles.topLeft}>
           <h2 className={styles.pageTitle}>
             <span className={styles.titleEmoji}>📓</span>
-            Diary
+            Ziary
           </h2>
           <span className={styles.entryCount}>{entries.length} entri</span>
         </div>

@@ -19,7 +19,7 @@
   bottom: 0;
   left: 0;
   right: 0;
-  max-height: 92vh;
+  max-height: calc(100vh - 130px); /* minus navbar 72px + mini player ~58px */
   background: linear-gradient(180deg, #2a0840 0%, #1a0530 100%);
   border-radius: 28px 28px 0 0;
   display: flex;
@@ -72,7 +72,7 @@
 .scrollArea {
   flex: 1;
   overflow-y: auto;
-  padding: 8px 20px 0;
+  padding: 8px 20px 32px;
   overscroll-behavior: contain;
 }
 
@@ -112,6 +112,15 @@
   align-items: center;
   justify-content: center;
   border: 2px solid #1a0530;
+  overflow: hidden;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
 }
 
 .avatarEmoji {

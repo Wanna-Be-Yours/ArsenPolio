@@ -1,0 +1,335 @@
+.player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 0 24px;
+  width: 100%;
+  max-width: 320px;
+}
+
+/* ── Album Art ── */
+.artWrap {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  flex-shrink: 0;
+}
+
+.art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  position: relative;
+  z-index: 2;
+  border: 3px solid rgba(245,213,224,0.12);
+  box-shadow: 0 8px 32px rgba(33,6,53,0.6);
+}
+
+.artPlaying .art {
+  animation: spinArt 14s linear infinite;
+}
+@keyframes spinArt {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.artRing {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: conic-gradient(#6667AB, #7B337E, #F5D5E0, #420D48, #6667AB);
+  z-index: 1;
+  animation: rotateRing 3s linear infinite;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), white calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), white calc(100% - 2px));
+}
+@keyframes rotateRing {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.artGlow {
+  position: absolute;
+  inset: 15px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(102,103,171,0.5), transparent 70%);
+  filter: blur(20px);
+  z-index: 0;
+  animation: glowPulse 2.5s ease-in-out infinite alternate;
+}
+@keyframes glowPulse {
+  from { opacity: 0.4; transform: scale(0.85); }
+  to   { opacity: 1;   transform: scale(1.1);  }
+}
+
+/* ── Track info ── */
+.trackInfo {
+  text-align: center;
+  width: 100%;
+}
+
+.trackTitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #F5D5E0;
+  letter-spacing: -0.4px;
+  margin: 0 0 4px;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trackArtist {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(245,213,224,0.45);
+  margin: 0;
+}
+
+.trackAlbum {
+  font-family: 'Poppins', sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  color: rgba(245,213,224,0.2);
+  margin: 3px 0 0;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* ── Progress ── */
+.progressSection { width: 100%; }
+
+.progressTrack {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  background: rgba(245,213,224,0.08);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.progressTrack:hover .progressFill { filter: brightness(1.2); }
+
+.progressFill {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: linear-gradient(90deg, #6667AB, #c89eb0);
+  border-radius: 2px;
+  pointer-events: none;
+  transition: width 0.1s linear;
+}
+
+.progressThumb {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: #F5D5E0;
+  box-shadow: 0 0 8px rgba(245,213,224,0.6);
+  pointer-events: none;
+  transition: left 0.1s linear;
+  z-index: 2;
+}
+
+.timeRow {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Poppins', sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  color: rgba(245,213,224,0.28);
+  margin-top: 7px;
+  letter-spacing: 0.5px;
+}
+
+/* ── Main controls ── */
+.mainControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.ctrlBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: color .2s, transform .15s, background .2s, box-shadow .2s;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ctrlSmall {
+  width: 34px; height: 34px;
+  color: rgba(245,213,224,0.3);
+}
+.ctrlSmall:hover { color: #F5D5E0; transform: scale(1.12); }
+
+.ctrlMid {
+  width: 42px; height: 42px;
+  color: rgba(245,213,224,0.7);
+  background: rgba(245,213,224,0.06);
+  border: 1px solid rgba(245,213,224,0.1) !important;
+}
+.ctrlMid:hover {
+  color: #F5D5E0;
+  background: rgba(245,213,224,0.1);
+  transform: scale(1.05);
+}
+
+.ctrlPlay {
+  width: 58px; height: 58px;
+  background: linear-gradient(135deg, #6667AB, #7B337E);
+  color: #F5D5E0;
+  box-shadow: 0 4px 20px rgba(102,103,171,0.5);
+}
+.ctrlPlay:hover {
+  transform: scale(1.07);
+  box-shadow: 0 8px 28px rgba(102,103,171,0.65);
+}
+.ctrlPlay:active { transform: scale(0.96); }
+
+.ctrlActive {
+  color: #F5D5E0 !important;
+  background: rgba(102,103,171,0.2) !important;
+}
+
+.repeatOne {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 7px;
+  font-weight: 800;
+  color: #F5D5E0;
+  line-height: 1;
+}
+
+/* ── Secondary controls ── */
+.secondaryControls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(245,213,224,0.06);
+  border-bottom: 1px solid rgba(245,213,224,0.06);
+}
+
+.sliderRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(245,213,224,0.3);
+}
+
+.slider {
+  flex: 1;
+  height: 3px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(245,213,224,0.1);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: #6667AB;
+  cursor: pointer;
+  box-shadow: 0 0 6px rgba(102,103,171,0.6);
+}
+.slider::-moz-range-thumb {
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: #6667AB;
+  cursor: pointer;
+  border: none;
+}
+
+.sliderLabel {
+  font-family: 'Poppins', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  color: rgba(245,213,224,0.3);
+  min-width: 28px;
+  text-align: right;
+}
+
+/* ── Lyrics ── */
+.lyricsToggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: rgba(245,213,224,0.35);
+  background: rgba(245,213,224,0.04);
+  border: 1px solid rgba(245,213,224,0.07);
+  border-radius: 20px;
+  padding: 5px 11px;
+  cursor: pointer;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.lyricsToggle:hover { color: #F5D5E0; }
+.lyricsToggleActive {
+  color: #F5D5E0 !important;
+  background: rgba(102,103,171,0.12) !important;
+  border-color: rgba(102,103,171,0.3) !important;
+}
+
+.lyricsBox {
+  width: 100%;
+  max-height: 150px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+  background: rgba(245,213,224,0.03);
+  border: 1px solid rgba(245,213,224,0.05);
+  border-radius: 14px;
+  gap: 1px;
+}
+.lyricsBox::-webkit-scrollbar { width: 2px; }
+.lyricsBox::-webkit-scrollbar-thumb { background: rgba(102,103,171,0.3); border-radius: 2px; }
+
+.lyricLine {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(245,213,224,0.18);
+  line-height: 1.8;
+  display: block;
+  transition: color 0.3s ease, font-weight 0.3s ease;
+}
+.lyricPast  { color: rgba(245,213,224,0.32); }
+.lyricActive {
+  color: #F5D5E0 !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+}
+.lyricEmpty {
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  color: rgba(245,213,224,0.2);
+  font-style: italic;
+  display: block;
+  text-align: center;
+  padding: 8px 0;
+}

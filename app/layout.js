@@ -1,4 +1,5 @@
 import './globals.css';
+import { AudioProvider } from '../context/AudioContext';
 
 export const metadata = {
   title: 'Ziary',
@@ -8,7 +9,11 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="id">
-      <body>{children}</body>
+      <body>
+        <AudioProvider>
+          {children}
+        </AudioProvider>
+      </body>
     </html>
   );
 }

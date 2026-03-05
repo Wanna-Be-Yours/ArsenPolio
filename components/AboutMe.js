@@ -10,6 +10,9 @@ const skills = [
   { label: 'Programming', level: 20 },
   { label: 'Gaming', level: 70 },
   { label: 'Logic', level: 90 },
+  { label: 'Crochet', level: 20 },
+  { label: 'Sastra', level: 40 },
+  { label: 'Agama', level: 50 },
 ];
 
 const socials = [
@@ -103,12 +106,18 @@ export default function AboutMe({ onBack }) {
           <div className={styles.profileHeader}>
             <div className={styles.avatarRing}>
               <div className={styles.avatar}>
-                <span className={styles.avatarEmoji}>🌙</span>
+                <img
+                  src="/img/profile.png"
+                  alt="Avatar"
+                  className={styles.avatarImg}
+                  onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex'; }}
+                />
+                <span className={styles.avatarEmoji} style={{display:'none'}}>🌙</span>
               </div>
             </div>
             <div className={styles.profileInfo}>
               <h1 className={styles.name}>Zennrch</h1>
-              <p className={styles.tagline}>Writer</p>
+              <p className={styles.tagline}>Writer · Magician</p>
               <div className={styles.locationRow}>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
@@ -129,11 +138,10 @@ export default function AboutMe({ onBack }) {
               Tentang Saya
             </h2>
             <p className={styles.bio}>
-              Oh hai, saya hanyalah seseorang yang sangat menyukai berbagai hal, 
+              Oh hai, singkatnya saya adalah seseorang yang tidak tahu akan arah tujuan mana yang akan saya ambil, saya masih tidak tahu diri saya siapa? manusia dengan berbagai nama, keahlian, dll
             </p>
             <p className={styles.bio}>
-              Sejak 2019, saya telah mengerjakan berbagai proyek musik dan desain,
-              dari produksi lagu indie hingga identitas visual untuk brand lokal.
+              akhir akhir ini lagi suka sastra aja
             </p>
           </section>
 
@@ -169,12 +177,12 @@ export default function AboutMe({ onBack }) {
                 <span className={styles.statLabel}>Tahun</span>
               </div>
               <div className={styles.statCard}>
-                <span className={styles.statNum}>0</span>
-                <span className={styles.statLabel}>Karya</span>
+                <span className={styles.statNum}></span>
+                <span className={styles.statLabel}>Project</span>
               </div>
               <div className={styles.statCard}>
-                <span className={styles.statNum}>0</span>
-                <span className={styles.statLabel}>Ntahlah</span>
+                <span className={styles.statNum}></span>
+                <span className={styles.statLabel}>Ntah</span>
               </div>
             </div>
           </section>
@@ -183,7 +191,7 @@ export default function AboutMe({ onBack }) {
           <section className={styles.section}>
             <h2 className={styles.sectionTitle}>
               <span className={styles.sectionDot} />
-              Contact Me: 
+              Temukan Saya
             </h2>
             <div className={styles.socialList}>
               {socials.map((s) => (

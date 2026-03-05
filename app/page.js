@@ -6,9 +6,13 @@ import Hero         from '../components/Hero';
 import PortfolioMenu from '../components/PortfolioMenu';
 import AboutMe      from '../components/AboutMe';
 import DiaryPage    from '../components/diary/DiaryPage';
+import MusicPage          from '../components/music/MusicPage';
+import GlobalMiniPlayer   from '../components/music/GlobalMiniPlayer';
+import { useAudio }       from '../context/AudioContext';
 import styles       from './page.module.css';
 
 export default function App() {
+  const { currentSong } = useAudio();
   const [activePage, setActivePage] = useState('portfolio');
   const [activeSection, setActiveSection] = useState(null); // 'ziary' | 'music' | null
   const [showAbout, setShowAbout] = useState(false);
@@ -31,9 +35,9 @@ export default function App() {
         {activePage === 'portfolio' && !activeSection && (
           <div className={styles.portfolioPage}>
             <Hero
-              imageSrc="./profile.png"
+              imageSrc="img/menuprof.png"
               title="Ziary"
-              // subtitle="Creative Portfolio · Writer"
+              subtitle=""
               onClick={() => setShowAbout(true)}
             />
             <PortfolioMenu onSelectCard={handleSelectCard} />
@@ -50,13 +54,13 @@ export default function App() {
                 </svg>
                 Portofolio
               </button>
-              <span className={styles.sectionLabel}>Diary</span>
+              <span className={styles.sectionLabel}>Ziary</span>
             </div>
             <DiaryPage />
           </div>
         )}
 
-        {/* ── Music section (placeholder) ── */}
+        {/* ── Music section ── */}
         {activePage === 'portfolio' && activeSection === 'music' && (
           <div className={styles.sectionPage}>
             <div className={styles.sectionTopBar}>
@@ -68,13 +72,7 @@ export default function App() {
               </button>
               <span className={styles.sectionLabel}>Music</span>
             </div>
-            <div className={styles.simplePage}>
-              <div className={styles.pageContent}>
-                <span className={styles.pageEmoji}>🎵</span>
-                <h2 className={styles.pageTitle}>Coming Soon</h2>
-                <p className={styles.pageText}>Halaman musik sedang disiapkan.</p>
-              </div>
-            </div>
+            <MusicPage />
           </div>
         )}
 
@@ -101,7 +99,7 @@ export default function App() {
               </p>
               <div className={styles.contactLinks}>
                 <a href="mailto:hazenn4u@gmail.com" className={styles.contactBtn}>
-                  hazenn4u@gmail.com
+                  Send Email to Zenn
                 </a>
               </div>
             </div>
@@ -113,6 +111,9 @@ export default function App() {
       {showAbout && (
         <AboutMe onBack={() => setShowAbout(false)} />
       )}
+
+      {/* Global mini player — visible on all pages when music is loaded */}
+      <GlobalMiniPlayer onOpen={() => { setActivePage('portfolio'); setActiveSection('music'); }} />
 
       <Navbar activePage={activePage} onNavigate={handleNavigate} />
     </div>
